@@ -49,9 +49,16 @@
 #define CMD_GET_ADC_AVERAGING     0x63U
 
 /* 0xA0-0xBF: actuators. */
-#define CMD_RELAY_OFF             0xA0U
-#define CMD_RELAY_ON              0xA1U
-#define CMD_RELAY_TOGGLE          0xA2U
+/* 0xA0-0xA2: one digital output channel. Same opcodes for two roles; the
+ * device declares which one it is in its documentation and capabilities.
+ *   USRLED: PB5 user LED. 0xA2 starts a timed pulse (0xA3/0xA4 set/get time).
+ *   RELAY : relay coil (d_relay). 0xA2 toggles the relay immediately. */
+#define CMD_USRLED_OFF             0xA0U
+#define CMD_USRLED_ON              0xA1U
+#define CMD_USRLED_TOGGLE          0xA2U
+#define CMD_RELAY_OFF              0xA0U /* relay role of CMD_USRLED_OFF */
+#define CMD_RELAY_ON               0xA1U /* relay role of CMD_USRLED_ON */
+#define CMD_RELAY_TOGGLE           0xA2U /* relay role of CMD_USRLED_TOGGLE */
 #define CMD_SET_TOGGLE_TIME       0xA3U /* next write is units of 25 ms */
 #define CMD_GET_TOGGLE_TIME       0xA4U
 #define CMD_BUZZER_PLAY           0xA9U /* next: freq_le16, duty_percent, duration_ms_le16 */
@@ -115,7 +122,8 @@
 #define CMD_LEGACY_SET_I2C_ADDR     0x3DU
 #define CMD_LEGACY_RESET_FACTORY    0x3EU
 #define CMD_LEGACY_GET_I2C_STATUS   0x3FU
-#define CMD_LEGACY_RELAY_TOGGLE     0xA6U
+#define CMD_LEGACY_USRLED_TOGGLE    0xA6U
+#define CMD_LEGACY_RELAY_TOGGLE     CMD_LEGACY_USRLED_TOGGLE /* relay role */
 #define CMD_LEGACY_SET_TOGGLE_TIME  0xA7U
 #define CMD_LEGACY_GET_TOGGLE_TIME  0xA8U
 #define CMD_LEGACY_SET_ADC_AVERAGING 0xDCU
@@ -129,9 +137,12 @@
 #define RESPONSE_DATA   0x3CU
 
 /* Legacy response values retained until the response format is versioned. */
-#define RESP_RELAY_OFF        0x00U
-#define RESP_RELAY_ON         0x01U
-#define RESP_RELAY_TOGGLE     0x06U
+#define RESP_USRLED_OFF        0x00U
+#define RESP_USRLED_ON         0x01U
+#define RESP_USRLED_TOGGLE     0x06U
+#define RESP_RELAY_OFF         0x00U /* relay role of RESP_USRLED_OFF */
+#define RESP_RELAY_ON          0x01U /* relay role of RESP_USRLED_ON */
+#define RESP_RELAY_TOGGLE      0x06U /* relay role of RESP_USRLED_TOGGLE */
 #define RESP_TOGGLE_TIME_SET  0x07U
 #define RESP_I2C_ERROR        0x08U
 #define RESP_PA4_DIGITAL      0x09U
