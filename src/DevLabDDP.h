@@ -29,6 +29,7 @@ constexpr uint16_t DEVICE_TOUCH    = 0x0115U;
 constexpr uint16_t DEVICE_TRAFFIC_LIGHTS   = 0x0116U; 
 constexpr uint16_t DEVICE_NEOPIXEL_PA2 = DDP_DEVICE_NEOPIXEL_PA2;
 constexpr uint16_t DEVICE_BUZZER = DDP_DEVICE_BUZZER_PA2;
+constexpr uint16_t DEVICE_UE0161_RELAY = DDP_DEVICE_UE0161_RELAY;
 constexpr uint16_t DEVICE_ANALOG_INTERFACE = 0x0119U;
 static_assert(DEVICE_NEOPIXEL_PA2 != DEVICE_BUZZER,
               "NeoPixel and buzzer need unique device IDs");
@@ -234,6 +235,7 @@ inline const char *deviceName(uint16_t deviceId) {
     case DEVICE_DPAD:     return "d-pad";
     case DEVICE_BUTTON:   return "button";
     case DEVICE_RELAY:    return "relay";
+    case DEVICE_UE0161_RELAY: return "relay-ue0161";
     case DEVICE_HALL:     return "hall-effect";
     case DEVICE_IR:       return "infrared";
     case DEVICE_LM35:     return "lm35-temperature";

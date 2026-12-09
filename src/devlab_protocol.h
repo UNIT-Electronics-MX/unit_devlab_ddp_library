@@ -10,6 +10,7 @@
 /* Dedicated PA2 actuator device IDs. */
 #define DDP_DEVICE_NEOPIXEL_PA2 0x0117U
 #define DDP_DEVICE_BUZZER_PA2   0x0118U
+#define DDP_DEVICE_UE0161_RELAY 0x011BU /* relay with AN_SIG and RX pads, automatic mode */
 
 /* Command blocks. */
 #define DDP_BLOCK_DEVICE_INFO  0x00U
@@ -28,6 +29,7 @@
 #define CMD_GET_HARDWARE_VERSION 0x02U /* [major, minor] */
 #define CMD_GET_CAPABILITIES     0x03U /* uint32 little-endian */
 #define CMD_GET_PROTOCOL         0x04U /* [major, minor] */
+#define CMD_GET_UID              0x05U
 
 /* 0x20-0x3F: persistent and bus configuration. */
 #define CMD_GET_I2C_ADDR          0x20U /* current 7-bit address */
