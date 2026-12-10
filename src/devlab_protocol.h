@@ -104,6 +104,7 @@
 #define DDP_CAP_CALIBRATION      (1UL << 6)
 #define DDP_CAP_WATCHDOG         (1UL << 7)
 #define DDP_CAP_PERSISTENT_CONFIG (1UL << 8)
+#define DDP_CAP_UNIQUE_ID        (1UL << 9)
 
 /* Status bytes for new DDP operations. Unchanged legacy commands retain their
  * historical response byte during the v1 migration. Data reads return data. */
