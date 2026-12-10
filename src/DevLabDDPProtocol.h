@@ -10,6 +10,7 @@
 /* Dedicated PA2 actuator device IDs. */
 #define DDP_DEVICE_NEOPIXEL_PA2 0x0117U
 #define DDP_DEVICE_BUZZER_PA2   0x0118U
+#define DDP_DEVICE_UE0180_JOYSTICK 0x011AU /* JL16 joystick */
 #define DDP_DEVICE_UE0161_RELAY 0x011BU /* relay with AN_SIG and RX pads, automatic mode */
 
 /* Command blocks. */
