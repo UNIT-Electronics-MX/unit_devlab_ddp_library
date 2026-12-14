@@ -84,6 +84,16 @@ class Master {
     return orchestrator_.writeCommand(address, value);
   }
 
+  // One write with a data block, after the command that asks for it.
+  bool writeBytes(uint8_t address, const uint8_t *data, uint8_t length) {
+    return orchestrator_.writeBytes(address, data, length);
+  }
+
+  // Reads the answer to a previous write, without sending a command.
+  bool readBytes(uint8_t address, uint8_t *data, uint8_t length) {
+    return orchestrator_.readBytes(address, data, length);
+  }
+
   bool readCommand(uint8_t address, uint8_t command, uint8_t *data,
                    uint8_t length, uint16_t processingDelayMs = 5U) {
     return orchestrator_.transact(address, command, data, length, processingDelayMs);
